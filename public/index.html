@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Book Library</title>
+  <title>Book Library - Week 4</title>
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
   <link rel="stylesheet" href="css/styles.css">
@@ -14,7 +14,6 @@
       <a href="#" class="brand-logo left">
         <img src="images/logo.png" alt="Book Logo" class="user-image-size">
       </a>
-
       <ul id="nav-mobile" class="right hide-on-med-and-down">
         <li>
           <a class="waves-effect waves-light btn click-me-button modal-trigger" href="#modal1">
@@ -34,7 +33,7 @@
         <div class="col s12 center-align">
           <h1 id="heading">Welcome to Book Collection</h1>
           <p class="flow-text">
-            The collection of classical books
+            The collection of classical books (Week 4: MongoDB Backend)
           </p>
         </div>
 
@@ -42,6 +41,7 @@
           <img class="materialboxed materialboxed-image" src="images/book1.jpg" alt="Featured book">
         </div>
 
+        <!-- Load button now auto-loads on page load, but keep for manual refresh -->
         <div class="col s12 center-align">
           <a class="waves-effect waves-light btn load-books-button" id="loadBooksButton">
             <i class="material-icons left">library_books</i>Load Books
@@ -49,9 +49,13 @@
         </div>
       </div>
 
-      <div class="row" id="card-section"></div>
+      <!-- CRITICAL: Changed ID from "card-section" to "books-container" to match scripts.js -->
+      <div class="row" id="books-container">
+        <!-- Books load here automatically from MongoDB -->
+      </div>
     </div>
 
+    <!-- Modal (unchanged, works with new scripts.js) -->
     <div id="modal1" class="modal modal-fixed-footer">
       <div class="row modal-content">
         <form class="col s12">
@@ -65,23 +69,21 @@
               <label for="lastname">Last Name</label>
             </div>
           </div>
-
           <div class="row">
             <div class="input-field col s12">
               <input id="password" type="password" class="validate">
               <label for="password">Password</label>
             </div>
           </div>
-
           <div class="row">
             <div class="input-field col s12">
               <input id="email" type="email" class="validate">
               <label for="email">Email</label>
             </div>
           </div>
-
           <div class="row">
             <div class="input-field col s12 center-align">
+              <!-- Button ID matches scripts.js -->
               <a class="waves-effect waves-light btn" id="formSubmit">Submit</a>
             </div>
           </div>
@@ -93,6 +95,7 @@
     </div>
   </main>
 
+  <!-- Scripts in correct order: jQuery → Materialize → your scripts -->
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
   <script src="js/scripts.js"></script>
